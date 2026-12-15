@@ -29,17 +29,28 @@ TOML
   echo "created $crate"
 fi
 
-[ -e "$bin" ] && { echo "$bin already exists" >&2; exit 1; }
-sed "s/__DAY__/day_$day/" templates/day.rs > "$bin"
-touch "$crate/inputs/day_${day}_example"
-echo "created $bin (paste the example into $crate/inputs/day_${day}_example)"
+if [ -e "$bin" ]; then
+  echo "$bin already exists; skipping scaffold, only fetching input"
+else
+  sed "s/__DAY__/day_$day/" templates/day.rs > "$bin"
+  touch "$crate/inputs/day_${day}_example"
+  echo "created $bin (paste the example into $crate/inputs/day_${day}_example)"
+fi
 
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 if [ -n "${AOC_SESSION:-}" ]; then
-  curl -fsS --cookie "session=$AOC_SESSION" \
+  token=${AOC_SESSION#session=}
+  if curl -fsS --cookie "session=$token" \
     -A "github.com/davisschenk/aoc scripts/new-day.sh" \
-    "https://adventofcode.com/$year/day/$((10#$day))/input" -o "$crate/inputs/day_$day"
-  echo "downloaded input to $crate/inputs/day_$day"
+    "https://adventofcode.com/$year/day/$((10#$day))/input" -o "$crate/inputs/day_$day.tmp"; then
+    mv "$crate/inputs/day_$day.tmp" "$crate/inputs/day_$day"
+    echo "downloaded input to $crate/inputs/day_$day"
+  else
+    rm -f "$crate/inputs/day_$day.tmp"
+    echo "download failed: AOC_SESSION was rejected (expired or malformed) or the puzzle is not unlocked yet." >&2
+    echo "log in again, copy the fresh 'session' cookie value into .env, and re-run: just new-day $year $day" >&2
+    exit 1
+  fi
 else
   echo "AOC_SESSION not set; put the input in $crate/inputs/day_$day yourself"
 fi
