@@ -1,8 +1,6 @@
 use std::cmp::{max, min};
 use std::fmt::Display;
 
-const FILE: &str = include_str!("../data/p05");
-
 #[derive(Debug)]
 
 struct Line {
@@ -37,7 +35,7 @@ struct Field {
 
 impl Field {
     pub fn new(data: &str, diags: bool) -> Self {
-        let lines = data.lines().map(|l| Line::new(l)).collect();
+        let lines = data.lines().map(Line::new).collect();
         let (max_x, max_y) = Self::find_max(&lines);
         let mut field = vec![];
 
@@ -100,14 +98,14 @@ impl Display for Field {
                     write!(f, "{}", amt).expect("Failed to write");
                 }
             }
-            write!(f, "\n").expect("Failed to write")
+            writeln!(f).expect("Failed to write")
         }
 
         Ok(())
     }
 }
-fn part_one() -> usize {
-    let field = Field::new(FILE, false);
+fn part_one(input: &str) -> usize {
+    let field = Field::new(input, false);
     let mut overlap = 0;
 
     for row in field.field {
@@ -121,8 +119,8 @@ fn part_one() -> usize {
     overlap
 }
 
-fn part_two() -> usize {
-    let field = Field::new(FILE, true);
+fn part_two(input: &str) -> usize {
+    let field = Field::new(input, true);
     let mut overlap = 0;
 
     for row in field.field {
@@ -136,22 +134,4 @@ fn part_two() -> usize {
     overlap
 }
 
-fn main() {
-    println!("Part One: {}", part_one());
-    println!("Part Two: {}", part_two());
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        assert_eq!(part_one(), 6189);
-    }
-
-    #[test]
-    fn test_part_two() {
-        assert_eq!(part_two(), 19164);
-    }
-}
+aoc_utils::aoc_problem!(day_05, part_one, 6189, part_two, 19164);

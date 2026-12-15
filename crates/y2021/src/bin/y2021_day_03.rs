@@ -1,4 +1,3 @@
-const FILE: &str = include_str!("../data/p03");
 const LENGTH: usize = 12;
 
 type Count = (u64, u64);
@@ -19,8 +18,8 @@ fn find_counts(numbers: &str) -> Counts {
     counts
 }
 
-fn part_one() -> u64 {
-    let counts = find_counts(FILE);
+fn part_one(input: &str) -> u64 {
+    let counts = find_counts(input);
     let mut gamma = String::new();
     let mut epsilon = String::new();
 
@@ -37,9 +36,9 @@ fn part_one() -> u64 {
     u64::from_str_radix(&gamma, 2).unwrap() * u64::from_str_radix(&epsilon, 2).unwrap()
 }
 
-fn part_two() -> u64 {
-    let mut o2: Vec<&str> = FILE.lines().collect();
-    let mut co2: Vec<&str> = FILE.lines().collect();
+fn part_two(input: &str) -> u64 {
+    let mut o2: Vec<&str> = input.lines().collect();
+    let mut co2: Vec<&str> = input.lines().collect();
 
     for index in 0..LENGTH {
         let (mut ones, mut zeroes) = (0, 0);
@@ -82,22 +81,4 @@ fn part_two() -> u64 {
     u64::from_str_radix(co2[0], 2).unwrap() * u64::from_str_radix(o2[0], 2).unwrap()
 }
 
-fn main() {
-    println!("Part One: {}", part_one());
-    println!("Part Two: {}", part_two());
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        assert_eq!(part_one(), 4001724);
-    }
-
-    #[test]
-    fn test_part_two() {
-        assert_eq!(part_two(), 587895);
-    }
-}
+aoc_utils::aoc_problem!(day_03, part_one, 4001724, part_two, 587895);

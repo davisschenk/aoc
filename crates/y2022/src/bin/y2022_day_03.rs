@@ -1,7 +1,3 @@
-#![feature(test)]
-#![feature(exclusive_range_pattern)]
-extern crate test;
-
 #[derive(Debug, PartialEq)]
 struct Rucksack<'a> {
     one: &'a str,
@@ -34,7 +30,7 @@ fn common_chars_three(a: &str, b: &str, c: &str) -> Vec<char> {
         .collect()
 }
 
-fn parse_input(input: &str) -> Vec<Rucksack> {
+fn parse_input(input: &str) -> Vec<Rucksack<'_>> {
     input.lines().map(Rucksack::from_string).collect()
 }
 
@@ -57,7 +53,7 @@ fn part_two(input: &str) -> u64 {
         .sum()
 }
 
-utils::aoc_problem!(day_03, part_one, 157, 8105, part_two, 70, 2363);
+aoc_utils::aoc_problem!(day_03, part_one, 157, 8105, part_two, 70, 2363);
 
 #[cfg(test)]
 mod day_03_additional {

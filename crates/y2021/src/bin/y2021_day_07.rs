@@ -1,11 +1,9 @@
-const FILE: &str = include_str!("../data/p07");
-
-fn load_file() -> Vec<usize> {
-    FILE.split(",").map(|f| f.parse().unwrap()).collect()
+fn load_file(input: &str) -> Vec<usize> {
+    input.split(",").map(|f| f.parse().unwrap()).collect()
 }
 
-fn part_one() -> usize {
-    let crabs = load_file();
+fn part_one(input: &str) -> usize {
+    let crabs = load_file(input);
 
     let max_crab = crabs.iter().max().unwrap();
     let min_crab = crabs.iter().min().unwrap();
@@ -21,8 +19,8 @@ fn part_one() -> usize {
         .unwrap() as usize
 }
 
-fn part_two() -> usize {
-    let crabs = load_file();
+fn part_two(input: &str) -> usize {
+    let crabs = load_file(input);
 
     let max_crab = crabs.iter().max().unwrap();
     let min_crab = crabs.iter().min().unwrap();
@@ -41,22 +39,4 @@ fn part_two() -> usize {
         .unwrap() as usize
 }
 
-fn main() {
-    println!("Part One: {}", part_one());
-    println!("Part Two: {}", part_two());
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        assert_eq!(part_one(), 336040);
-    }
-
-    #[test]
-    fn test_part_two() {
-        assert_eq!(part_two(), 94813675);
-    }
-}
+aoc_utils::aoc_problem!(day_07, part_one, 336040, part_two, 94813675);

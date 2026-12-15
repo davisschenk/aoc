@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 #[derive(Debug)]
 enum Instruction {
     Noop,
@@ -71,7 +68,7 @@ fn part_two(_input: &str) -> &str {
 
 // const PART_TWO: &'static str = "";
 
-utils::aoc_problem!(day_10, part_one, 13140, 11960, part_two, "", "");
+aoc_utils::aoc_problem!(day_10, part_one, 13140, 11960, part_two, "", "");
 
 #[cfg(test)]
 mod day_10_additional {}

@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 type Elfs = Vec<Vec<u64>>;
 
 fn process_input(input: &str) -> Elfs {
@@ -30,4 +27,4 @@ fn part_two(input: &str) -> u64 {
     sums.iter().rev().take(3).sum::<u64>()
 }
 
-utils::aoc_problem!(day_01, part_one, 24000, 71506, part_two, 45000, 209603);
+aoc_utils::aoc_problem!(day_01, part_one, 24000, 71506, part_two, 45000, 209603);

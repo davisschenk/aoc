@@ -1,5 +1,3 @@
-const FILE: &str = include_str!("../data/p02");
-
 enum Command {
     Forward(u64),
     Down(u64),
@@ -20,11 +18,11 @@ impl From<&str> for Command {
     }
 }
 
-fn part_one() -> u64 {
+fn part_one(input: &str) -> u64 {
     let mut depth: u64 = 0;
     let mut horizontal: u64 = 0;
 
-    for line in FILE.lines() {
+    for line in input.lines() {
         match Command::from(line) {
             Command::Forward(amt) => horizontal += amt,
             Command::Down(amt) => depth += amt,
@@ -35,12 +33,12 @@ fn part_one() -> u64 {
     depth * horizontal
 }
 
-fn part_two() -> u64 {
+fn part_two(input: &str) -> u64 {
     let mut depth: u64 = 0;
     let mut horizontal: u64 = 0;
     let mut aim: u64 = 0;
 
-    for line in FILE.lines() {
+    for line in input.lines() {
         match Command::from(line) {
             Command::Forward(amt) => {
                 horizontal += amt;
@@ -54,22 +52,4 @@ fn part_two() -> u64 {
     depth * horizontal
 }
 
-fn main() {
-    println!("Part One: {}", part_one());
-    println!("Part Two: {}", part_two());
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        assert_eq!(part_one(), 1893605);
-    }
-
-    #[test]
-    fn test_part_two() {
-        assert_eq!(part_two(), 2120734350);
-    }
-}
+aoc_utils::aoc_problem!(day_02, part_one, 1893605, part_two, 2120734350);

@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 use std::collections::HashSet;
 use std::hash::Hash;
 
@@ -37,7 +34,7 @@ fn part_two(input: &str) -> usize {
     find_unique_index(input, 14)
 }
 
-utils::aoc_problem!(day_06, part_one, 7, 1538, part_two, 19, 2315);
+aoc_utils::aoc_problem!(day_06, part_one, 7, 1538, part_two, 19, 2315);
 
 #[cfg(test)]
 mod day_06_additional {}

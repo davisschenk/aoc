@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 use regex::Regex;
 
 #[derive(Debug)]
@@ -49,7 +46,7 @@ fn parse_input(input: &str) -> (Vec<Vec<char>>, Vec<Move>) {
         let c = raw_map
             .iter()
             .map(|m| m.get(i).unwrap_or(&None))
-            .filter(|v| matches!(v, Some(_)))
+            .filter(|v| v.is_some())
             .map(|v| v.unwrap())
             .collect();
 
@@ -99,7 +96,7 @@ fn part_two(input: &str) -> String {
     string
 }
 
-utils::aoc_problem!(
+aoc_utils::aoc_problem!(
     day_05,
     part_one,
     "CMZ",

@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 // A X- Rock
 // B Y - Paper
 // C Z- Scissors
@@ -133,4 +130,4 @@ fn part_two(input: &str) -> u64 {
     score
 }
 
-utils::aoc_problem!(day_02, part_one, 15, 13809, part_two, 12, 12316);
+aoc_utils::aoc_problem!(day_02, part_one, 15, 13809, part_two, 12, 12316);

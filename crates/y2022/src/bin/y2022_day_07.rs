@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 use std::collections::HashMap;
 use std::path::{Component, PathBuf};
 
@@ -184,7 +181,7 @@ fn part_two(input: &str) -> usize {
     find_directory(&directory, minimum_deleted)
 }
 
-utils::aoc_problem!(day_07, part_one, 95437, 1648397, part_two, 24933642, 1815525);
+aoc_utils::aoc_problem!(day_07, part_one, 95437, 1648397, part_two, 24933642, 1815525);
 
 #[cfg(test)]
 mod day_07_additional {}

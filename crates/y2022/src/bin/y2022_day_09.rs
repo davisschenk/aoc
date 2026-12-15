@@ -1,7 +1,3 @@
-#![feature(test)]
-#![feature(assert_matches)]
-extern crate test;
-
 use std::collections::HashSet;
 
 #[derive(Debug, PartialEq)]
@@ -128,12 +124,17 @@ fn part_two(input: &str) -> usize {
     simulate_rope(input, 10)
 }
 
-utils::aoc_problem!(day_09, part_one, 13, 6081, part_two, 1, 2487);
+aoc_utils::aoc_problem!(day_09, part_one, 13, 6081, part_two, 1, 2487);
 
 #[cfg(test)]
 mod day_09_additional {
     use super::*;
-    use std::assert_matches::assert_matches;
+
+    macro_rules! assert_matches {
+        ($expr:expr, $pat:pat $(,)?) => {
+            assert!(matches!($expr, $pat))
+        };
+    }
 
     #[test]
     fn test_direction_from_char() {

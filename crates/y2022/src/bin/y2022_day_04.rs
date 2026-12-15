@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 use core::ops::Range;
 use std::cmp::{max, min};
 
@@ -43,7 +40,7 @@ fn part_two(input: &str) -> u64 {
         .count() as u64
 }
 
-utils::aoc_problem!(day_04, part_one, 2, 450, part_two, 4, 837);
+aoc_utils::aoc_problem!(day_04, part_one, 2, 450, part_two, 4, 837);
 
 #[cfg(test)]
 mod day_04_additional {

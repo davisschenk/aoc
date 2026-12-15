@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 use regex::Regex;
 
 const MONKEY_REGEX: &str = r"Monkey (\d):\n +Starting items: ([\d, ]+)\n +Operation: new = (.*)\n +Test: divisible by (\d+)\n + If true: throw to monkey (\d)\n +If false: throw to monkey (\d)";
@@ -20,10 +17,7 @@ struct Monkey {
 
 impl Monkey {
     fn inspect_item(&mut self, worry: Option<usize>) -> Option<(usize, usize)> {
-        let mut item = match self.items.pop() {
-            Some(x) => x,
-            None => return None,
-        };
+        let mut item = self.items.pop()?;
 
         self.items_inspected += 1;
 
@@ -129,7 +123,7 @@ fn part_two(input: &str) -> usize {
     inspected.iter().rev().take(2).product()
 }
 
-utils::aoc_problem!(
+aoc_utils::aoc_problem!(
     day_11,
     part_one,
     10605,

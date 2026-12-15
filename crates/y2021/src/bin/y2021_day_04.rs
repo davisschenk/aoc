@@ -1,5 +1,3 @@
-const FILE: &str = include_str!("../data/p04");
-
 type Number = (u8, bool);
 type Board = Vec<Vec<Number>>;
 
@@ -90,14 +88,14 @@ fn print_board(board: &Board) {
     println!()
 }
 
-fn part_one() -> u64 {
-    let mut game = Game::new(FILE);
+fn part_one(input: &str) -> u64 {
+    let mut game = Game::new(input);
 
     for number in game.numbers {
         for board in &mut game.boards {
             mark_number(board, number);
 
-            if board_winning(&board) {
+            if board_winning(board) {
                 let mut sum: u64 = 0;
                 for row in board {
                     for n in row {
@@ -115,28 +113,26 @@ fn part_one() -> u64 {
     panic!("No game won")
 }
 
-fn part_two() -> u64 {
-    let mut game = Game::new(FILE);
+fn part_two(input: &str) -> u64 {
+    let mut game = Game::new(input);
 
     for number in game.numbers {
         for board in &mut game.boards {
             mark_number(board, number);
         }
 
-        if game.boards.len() <= 1 {
-            if board_winning(&game.boards[0]) {
-                print_board(&game.boards[0]);
-                let mut sum: u64 = 0;
-                for row in &game.boards[0] {
-                    for n in row {
-                        if let (amt, false) = n {
-                            sum += *amt as u64;
-                        }
+        if game.boards.len() <= 1 && board_winning(&game.boards[0]) {
+            print_board(&game.boards[0]);
+            let mut sum: u64 = 0;
+            for row in &game.boards[0] {
+                for n in row {
+                    if let (amt, false) = n {
+                        sum += *amt as u64;
                     }
                 }
-
-                return sum * number as u64;
             }
+
+            return sum * number as u64;
         }
         game.boards.retain(|f| !board_winning(f));
     }
@@ -144,22 +140,4 @@ fn part_two() -> u64 {
     panic!("Failed to find last game")
 }
 
-fn main() {
-    println!("Part One: {}", part_one());
-    println!("Part Two: {}", part_two());
-}
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        assert_eq!(part_one(), 58374);
-    }
-
-    #[test]
-    fn test_part_two() {
-        assert_eq!(part_two(), 11377);
-    }
-}
+aoc_utils::aoc_problem!(day_04, part_one, 58374, part_two, 11377);

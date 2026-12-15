@@ -1,1 +1,9 @@
 /target
+
+# Puzzle inputs must not be published (see https://adventofcode.com/about#faq_copying).
+# Example inputs (*_example) stay tracked.
+crates/*/inputs/*
+!crates/*/inputs/*_example
+!crates/*/inputs/.gitkeep
+
+.env

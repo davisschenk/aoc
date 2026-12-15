@@ -1,6 +1,3 @@
-#![feature(test)]
-extern crate test;
-
 #[derive(Debug)]
 struct Tree {
     value: i32,
@@ -63,7 +60,7 @@ impl Trees {
                         Direction::Right => (count - yr - 1, xr),
                     };
 
-                    let mut tree = &mut self.0[y][x];
+                    let tree = &mut self.0[y][x];
 
                     if max < tree.value {
                         tree.visible = true;
@@ -153,7 +150,7 @@ fn part_two(input: &str) -> u64 {
         .unwrap()
 }
 
-utils::aoc_problem!(day_08, part_one, 21, 1776, part_two, 8, 234416);
+aoc_utils::aoc_problem!(day_08, part_one, 21, 1776, part_two, 8, 234416);
 
 #[cfg(test)]
 mod day_08_additional {}

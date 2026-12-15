@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+aoc-utils = { path = "crates/aoc-utils" }
+divan = "0.1"
+regex = "1"
+
+# Old puzzle solutions are kept as written; allow a few style-only lints rather than rewrite them.
+[workspace.lints.clippy]
+for_kv_map = "allow"
+needless_range_loop = "allow"
+option_filter_map = "allow"
