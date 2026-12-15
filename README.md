@@ -3,7 +3,7 @@
 Rust solutions for Advent of Code, as one Cargo workspace (stable Rust).
 
 ```
-crates/aoc-utils/   shared `aoc_problem!` macro (main, tests, divan benches) and input loading
+crates/aoc-utils/   shared `aoc_problem!` macro (main, tests, criterion benches) and input loading
 crates/y2021/       one binary per day: src/bin/y2021_day_NN.rs
 crates/y2022/       src/bin/y2022_day_NN.rs
 templates/day.rs    template for new days
@@ -22,7 +22,7 @@ elsewhere, set `AOC_INPUT_DIR` and use `$AOC_INPUT_DIR/yYYYY/day_NN`.
 |---|---|
 | `just new-day 2023 5` | scaffold a day and fetch its input |
 | `just run 2022 1` | run a day |
-| `just bench 2022 1` | benchmark a day with [divan](https://docs.rs/divan) |
+| `just bench 2022 1` | benchmark a day with [criterion](https://docs.rs/criterion) |
 | `just test` | run all tests |
 | `just lint` | rustfmt check and clippy |
 

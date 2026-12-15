@@ -1,7 +1,7 @@
 //! Shared helpers for the Advent of Code workspace.
 //!
 //! Each day is a binary that defines `part_one` / `part_two` (both `fn(&str) -> T`)
-//! and invokes [`aoc_problem!`]. The macro generates `main`, tests and divan benches.
+//! and invokes [`aoc_problem!`]. The macro generates `main`, tests and criterion benches.
 //!
 //! Inputs are read at runtime, never embedded, so the workspace builds without them:
 //! - real input:    `<year crate>/inputs/<day>`           (gitignored)
@@ -11,7 +11,7 @@
 
 use std::path::PathBuf;
 
-pub use divan;
+pub use criterion;
 
 /// Reads the real puzzle input for `day`, returning `None` if it is not present.
 pub fn read_input(manifest_dir: &str, crate_name: &str, day: &str) -> Option<String> {
@@ -73,25 +73,22 @@ macro_rules! aoc_problem {
             };
 
             if std::env::args().any(|arg| arg == "--bench") {
-                $crate::divan::main();
+                let mut criterion = $crate::criterion::Criterion::default().configure_from_args();
+                let mut group = criterion.benchmark_group(stringify!($day));
+                group.bench_function("part_one", |b| {
+                    b.iter(|| $part_one(std::hint::black_box(&input)))
+                });
+                group.bench_function("part_two", |b| {
+                    b.iter(|| $part_two(std::hint::black_box(&input)))
+                });
+                group.finish();
+                criterion.final_summary();
                 return;
             }
 
             println!("---  {} ---", stringify!($day));
             println!("Part One: {:?}", $part_one(&input));
             println!("Part Two: {:?}", $part_two(&input));
-        }
-
-        #[$crate::divan::bench(crate = $crate::divan)]
-        fn bench_part_one(bencher: $crate::divan::Bencher) {
-            let input = input().expect("puzzle input is required to benchmark");
-            bencher.bench(|| $part_one($crate::divan::black_box(&input)));
-        }
-
-        #[$crate::divan::bench(crate = $crate::divan)]
-        fn bench_part_two(bencher: $crate::divan::Bencher) {
-            let input = input().expect("puzzle input is required to benchmark");
-            bencher.bench(|| $part_two($crate::divan::black_box(&input)));
         }
     };
 

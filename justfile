@@ -7,7 +7,7 @@ default:
 run year day:
     cargo run --release -q -p y{{year}} --bin y{{year}}_day_$(printf '%02d' {{day}})
 
-# Benchmark a day with divan: just bench 2022 1
+# Benchmark a day with criterion: just bench 2022 1
 bench year day:
     cargo run --release -q -p y{{year}} --bin y{{year}}_day_$(printf '%02d' {{day}}) -- --bench
 

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-divan.workspace = true
+criterion.workspace = true
 
 [lints]
 workspace = true

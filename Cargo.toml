@@ -8,7 +8,7 @@ edition = "2021"
 
 [workspace.dependencies]
 aoc-utils = { path = "crates/aoc-utils" }
-divan = "0.1"
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
 regex = "1"
 
 # Old puzzle solutions are kept as written; allow a few style-only lints rather than rewrite them.
